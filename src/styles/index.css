@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply scroll-smooth; }
+  body { @apply bg-white font-sans text-base text-navy antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display font-bold leading-tight; text-wrap: balance; }
+  h1 { @apply text-3xl sm:text-4xl; }
+  h2 { @apply text-2xl sm:text-[28px]; }
+  h3 { @apply text-lg; }
+  fieldset { min-width: 0; }
+  input[type='file'] { max-width: 100%; }
+  :focus-visible { @apply outline outline-[3px] outline-offset-2 outline-gold; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-4 sm:px-6; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2 font-semibold text-navy transition-colors hover:border-navy disabled:cursor-default disabled:opacity-50; }
+  .btn-primary { @apply border-navy bg-navy text-white hover:bg-navy-light; }
+  .btn-gold { @apply border-gold-light bg-gold-light hover:border-gold hover:bg-gold; }
+  .btn-text { @apply border-transparent bg-transparent px-2 text-sky-deep hover:border-transparent hover:underline; }
+  .field { @apply grid gap-1.5 font-semibold; }
+  .hint { @apply text-sm font-normal text-slate; }
+  .input { @apply min-h-[46px] w-full rounded-xl border border-line bg-white px-3 py-2 text-base font-normal; }
+  .check { @apply flex min-h-[44px] cursor-pointer items-start gap-2.5 py-2.5 font-medium; }
+  .check input { @apply mt-0.5 h-5 w-5 flex-none accent-gold; }
+  .panel { @apply rounded-2xl border border-line bg-white p-4 sm:p-5; }
+  .tag { @apply inline-block rounded-lg bg-sky-soft px-2.5 py-0.5 text-sm font-semibold; }
+  .product-grid { @apply grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
